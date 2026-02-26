@@ -1,0 +1,22 @@
+services:
+  ttychatd:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "7000:7000"
+    volumes:
+      - ./data:/data
+      - /cert.pem:ro
+      - /cert.pem:ro
+    environment:
+      TTYCHAT_ADDR: ":7000"
+      TTYCHAT_CERT: "/certs/fullchain.pem"
+      TTYCHAT_KEY: "/certs/privkey.pem"
+      TTYCHAT_KEYS: "/data/keys.json"
+      TTYCHAT_MAX_MSG: "4096"
+      TTYCHAT_RATE: "10"
+      TTYCHAT_AUTH_TIMEOUT: "10"
+      TTYCHAT_LOG_JSON: "true"
+      TTYCHAT_ADMIN: "username"
+      TTYCHAT_DB: "/data/history.db"
+    # read_only: true  # uncomment after confirming all writes go through volumes
